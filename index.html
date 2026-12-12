@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#230810">
+<title>Noor, Always ♥ Swayam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+  --bg:#230810;
+  --rose:#e99aaa;
+  --cream:#fff0e5;
+  --gold:#dfba87;
+  --muted:#d4aeb6;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font:16px/1.7 'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+button,a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; cursor:pointer; }
+button:focus-visible,a:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:6px;
+}
+a { color:inherit; }
+button {
+  color:var(--cream);
+  border:1px solid #d68b9b70;
+  background:#84233d;
+  padding:14px 24px;
+  border-radius:100px;
+  transition:background .25s,transform .25s;
+}
+button:hover { background:#a73553; transform:translateY(-3px); }
+button:disabled { cursor:default; }
+h1,h2,h3 {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:400;
+  line-height:1.05;
+}
+h1 { font-size:clamp(68px,12vw,145px); margin:22px 0; }
+h2 { font-size:clamp(42px,6vw,72px); margin:16px 0 28px; }
+em { color:var(--rose); }
+p { margin:16px 0; }
+.eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.muted { color:var(--muted); }
+.signature {
+  font:italic 32px 'Cormorant Garamond',Georgia,serif;
+  color:var(--gold);
+}
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:23px 7%;
+  border-bottom:1px solid #ffffff16;
+  position:relative;
+  z-index:2;
+}
+.logo { font:26px Georgia,serif; text-decoration:none; }
+nav { display:flex; gap:23px; }
+nav a { font-size:13px; text-decoration:none; color:var(--muted); }
+section { position:relative; padding:100px 7%; }
+.hero {
+  min-height:88vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse at center,#7b23384d,transparent 67%);
+}
+.hero-content { position:relative; z-index:1; }
+.hero .description { max-width:480px; margin:26px auto; color:var(--muted); }
+.orbit {
+  position:absolute;
+  width:min(78vw,700px);
+  aspect-ratio:1;
+  border:1px solid #d9ad7430;
+  border-radius:50%;
+  animation:orbit 55s linear infinite;
+}
+.orbit:before {
+  content:"✦";
+  color:var(--gold);
+  position:absolute;
+  top:10%;
+  left:17%;
+  font-size:26px;
+}
+.orbit.second {
+  width:min(91vw,850px);
+  border-style:dashed;
+  opacity:.35;
+  animation-direction:reverse;
+}
+@keyframes orbit { to { transform:rotate(360deg); } }
+.date {
+  display:inline-block;
+  border:1px solid #dfba8760;
+  border-radius:100px;
+  padding:7px 19px;
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:4px;
+}
+.scroll-note { margin-top:40px; font-size:12px; letter-spacing:2px; }
+#petals,#celebration {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+#petals { z-index:0; }
+#celebration { z-index:20; }
+.petal {
+  position:absolute;
+  top:-40px;
+  width:12px;
+  height:19px;
+  background:linear-gradient(135deg,#b94260,#f5a5b8);
+  border-radius:80% 0 80% 20%;
+  opacity:0;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  10% { opacity:.55; }
+  90% { opacity:.4; }
+  to { transform:translate(100px,110vh) rotate(480deg); opacity:0; }
+}
+.reveal { opacity:1; }
+.js .reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s,transform .8s;
+}
+.js .reveal.visible { opacity:1; transform:none; }
+
+.letter-section {
+  background:#f5e7db;
+  color:#451725;
+  text-align:center;
+}
+.letter-section .eyebrow { color:#944257; }
+.letter-section em { color:#9b3450; }
+.envelope {
+  display:block;
+  position:relative;
+  width:min(360px,90%);
+  height:225px;
+  margin:55px auto 10px;
+  border-radius:5px;
+  padding:0;
+  border:1px solid #b9967c;
+  background:#e5cbb4;
+  box-shadow:0 25px 60px #4d192b24;
+  perspective:900px;
+}
+.envelope:hover { background:#e5cbb4; }
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#efd8c4;
+  clip-path:polygon(0 0,100% 0,50% 66%);
+  transform-origin:top;
+  transition:transform .65s;
+  z-index:2;
+}
+.envelope.open:before { transform:rotateX(180deg); }
+.seal {
+  position:absolute;
+  top:91px;
+  left:calc(50% - 29px);
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#922a46;
+  border:4px double #e2a1ac;
+  font-size:27px;
+  z-index:3;
+  transition:opacity .3s;
+}
+.open .seal { opacity:0; }
+.envelope-label {
+  position:absolute;
+  bottom:18px;
+  left:0;
+  width:100%;
+  color:#6e3441;
+  font:italic 22px 'Cormorant Garamond',serif;
+}
+.letter {
+  max-width:680px;
+  text-align:left;
+  margin:50px auto 0;
+  padding:clamp(24px,5vw,55px);
+  background:#fff8f1;
+  border:1px solid #d5baaa;
+  box-shadow:0 20px 60px #5e283013;
+  animation:unfold .7s ease both;
+}
+@keyframes unfold {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:none; }
+}
+.letter p { font:22px/1.7 'Cormorant Garamond',Georgia,serif; }
+.letter .signature { color:#92364e; font-size:32px; }
+.letter button { font-size:13px; }
+
+.promises { max-width:1240px; margin:auto; text-align:center; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:45px;
+}
+.promise {
+  min-height:185px;
+  border-radius:10px;
+  background:#431323;
+  padding:24px 18px;
+}
+.promise .heart { display:block; font-size:34px; color:var(--rose); }
+.promise .caption { display:block; font-size:13px; margin-top:10px; }
+.promise.unlocked { background:#67263b; }
+.promise.unlocked .caption {
+  font:23px/1.3 'Cormorant Garamond',serif;
+}
+#promiseProgress { font-size:13px; color:var(--muted); }
+
+.notes {
+  background:linear-gradient(120deg,#4f182a,#300d1a);
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  align-items:center;
+  gap:70px;
+}
+.jar {
+  position:relative;
+  border:2px solid #e8bba66e;
+  border-radius:35px 35px 60px 60px;
+  width:210px;
+  height:260px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  box-shadow:inset 0 0 40px #ffd5c214,0 20px 50px #0002;
+  animation:sway 5s ease-in-out infinite;
+}
+.jar:before {
+  content:"";
+  position:absolute;
+  width:85%;
+  height:22px;
+  top:-15px;
+  border:1px solid #d3a18a;
+  border-radius:6px;
+  background:#7a4351;
+}
+.jar-heart { font-size:80px; color:var(--rose); }
+.jar span:last-child {
+  font:italic 24px 'Cormorant Garamond',serif;
+  color:var(--gold);
+}
+@keyframes sway {
+  0%,100% { transform:rotate(-4deg); }
+  50% { transform:rotate(4deg); }
+}
+#note {
+  color:var(--muted);
+  max-width:500px;
+  min-height:100px;
+}
+.note-pop { animation:unfold .45s ease; }
+
+.distance { text-align:center; }
+.connection {
+  display:flex;
+  align-items:center;
+  max-width:480px;
+  margin:45px auto;
+  gap:18px;
+}
+.connection span { font:26px 'Cormorant Garamond',serif; }
+.thread {
+  height:1px;
+  background:#bd697c70;
+  flex:1;
+  position:relative;
+}
+.thread:after {
+  content:"♥";
+  position:absolute;
+  top:-16px;
+  color:var(--rose);
+  left:0;
+  animation:travel 3s ease-in-out infinite alternate;
+}
+@keyframes travel { to { left:calc(100% - 18px); } }
+#hugMessage { min-height:60px; color:var(--muted); }
+.burst {
+  position:absolute;
+  font-size:25px;
+  color:#ee9cb1;
+  animation:burst 2.8s ease-out forwards;
+}
+@keyframes burst {
+  from { transform:translateY(0) scale(.5); opacity:0; }
+  15% { opacity:1; }
+  to { transform:translate(var(--drift),-75vh) rotate(40deg); opacity:0; }
+}
+.finale {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#84283d55,transparent 70%);
+}
+.infinity { font:100px Georgia,serif; color:var(--gold); }
+footer {
+  text-align:center;
+  padding:30px 20px;
+  border-top:1px solid #ffffff18;
+  color:var(--muted);
+  font-size:12px;
+}
+dialog {
+  width:min(560px,92vw);
+  max-height:90vh;
+  overflow:auto;
+  border:1px solid #cc9a7360;
+  border-radius:18px;
+  background:radial-gradient(circle at 50% 35%,#682338,#250a14 75%);
+  color:var(--cream);
+  padding:45px 25px;
+  text-align:center;
+}
+dialog::backdrop { background:#10030bd9; backdrop-filter:blur(8px); }
+dialog h2 { font-size:clamp(38px,6vw,55px); }
+.candle {
+  position:relative;
+  width:54px;
+  height:100px;
+  margin:55px auto 30px;
+  border-radius:8px;
+  background:linear-gradient(90deg,#c49c7c,#fff0cb,#d6ac8d);
+  box-shadow:0 0 80px #fbbf6230;
+}
+.flame {
+  position:absolute;
+  width:22px;
+  height:38px;
+  top:-43px;
+  left:16px;
+  border-radius:50% 50% 40% 40%;
+  background:linear-gradient(#fff8d3,#ffc76c,#e47a35);
+  box-shadow:0 0 35px #ffd583,0 0 75px #ffb64d77;
+  transform-origin:bottom;
+  animation:flicker .8s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { transform:rotate(-4deg) scaleY(.93); }
+  to { transform:rotate(4deg) scaleY(1.05); }
+}
+[hidden] { display:none!important; }
+
+@media(max-width:700px) {
+  header { padding:20px 6%; }
+  nav { gap:16px; }
+  nav a { font-size:12px; }
+  section { padding:75px 6%; }
+  .hero { min-height:82vh; }
+  .grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .promise { min-height:180px; padding:18px 12px; }
+  .notes { grid-template-columns:1fr; gap:50px; text-align:center; }
+  #note { margin:20px auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important;
+  }
+  .js .reveal { opacity:1; transform:none; }
+  #petals { display:none; }
+}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<div id="celebration" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#" aria-label="Swayam and Noor">S ♡ N</a>
+  <nav aria-label="Main navigation">
+    <a href="#letter">The letter</a>
+    <a href="#promises">Promises</a>
+    <a href="#forever">Forever</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="orbit second" aria-hidden="true"></div>
+  <div class="hero-content">
+    <span class="date">12 / 12</span>
+    <p class="eyebrow">For my Noor. My Chubby Girl.</p>
+    <h1>Of all the worlds,<br><em>you are mine.</em></h1>
+    <p class="description">
+      Somewhere between our messages and our dreams,<br>
+      you became the person I want my tomorrows with.
+    </p>
+    <button id="begin">There’s something I wrote for you ♡</button>
+    <p class="signature">With all of me, Swayam</p>
+    <p class="scroll-note muted">A LITTLE FOREVER, WAITING BELOW</p>
+  </div>
+</section>
+
+<section id="letter" class="letter-section">
+  <div class="reveal">
+    <p class="eyebrow">More than a message on a screen</p>
+    <h2>If my heart could speak,<br>it would say <em>your name.</em></h2>
+    <p>A letter sealed with everything I feel for you.</p>
+    <button class="envelope" id="envelope"
+      aria-label="Open your love letter"
+      aria-expanded="false" aria-controls="letterContent">
+      <span class="seal" aria-hidden="true">♥</span>
+      <span class="envelope-label">To Noor, with all my love</span>
+    </button>
+    <p id="envelopeHint">Tap the heart to open.</p>
+  </div>
+
+  <article class="letter" id="letterContent" tabindex="-1" hidden>
+    <p><em>My Noor,</em></p>
+    <p>
+      If I could step through this screen for just one moment,
+      I would put my arms around you and let the silence explain
+      everything my words keep trying to say.
+    </p>
+    <p>
+      I love you. Deeply. Tenderly. With a heart that keeps making
+      room for you in every thought of the future. You are not just
+      someone I talk to. You are someone I want to share my life with.
+    </p>
+    <p>
+      Sometimes the distance feels unfair. I want the ordinary things:
+      sitting beside you, hearing your laugh without a speaker between us,
+      looking up and finding you there. Until that day comes, I want to
+      love you well from here—with time, honesty, patience, and care.
+    </p>
+    <p>
+      This 12/12 is my promise to you. I want to build a life with you,
+      not only dream about one. I want us to grow, to listen, to find
+      our way through difficult days, and to keep choosing each other freely.
+    </p>
+    <p>
+      My Chubby Girl, you don’t have to be perfect to be precious to me.
+      You don’t have to hide the difficult parts of your day.
+      I want to know the real you, and meet her with tenderness.
+    </p>
+    <p>
+      I cannot put every feeling into a website. But if you remember
+      one thing when you close this page, let it be this:
+      I love you, and I want to keep showing up for you.
+      Today. Tomorrow. In the life I hope we build together.
+    </p>
+    <p class="signature">Always yours,<br>Swayam</p>
+    <button id="foldLetter">Keep this letter in its envelope</button>
+  </article>
+</section>
+
+<section id="promises" class="promises">
+  <div class="reveal">
+    <p class="eyebrow">Twelve hearts. One promise of a lifetime.</p>
+    <h2>My love is in<br><em>the little things, too.</em></h2>
+    <p class="muted">Touch each heart. Every one holds a promise.</p>
+  </div>
+  <div class="grid" id="promiseGrid"></div>
+  <p id="promiseProgress" aria-live="polite">0 of 12 hearts opened</p>
+</section>
+
+<section class="notes">
+  <div class="jar" aria-hidden="true">
+    <span class="jar-heart">♡</span>
+    <span>little pieces of my heart</span>
+  </div>
+  <div class="reveal">
+    <p class="eyebrow">For the moments you miss me</p>
+    <h2>A little love,<br><em>whenever you need it.</em></h2>
+    <p id="note" aria-live="polite">
+      I tucked some words in here for you.
+      Pick one, my love.
+    </p>
+    <button id="pickNote">Take a love note ♡</button>
+  </div>
+</section>
+
+<section class="distance">
+  <div class="reveal">
+    <p class="eyebrow">Different places. The same sky.</p>
+    <h2>A screen between us.<br><em>So much love beyond it.</em></h2>
+    <div class="connection" aria-hidden="true">
+      <span>Swayam</span><div class="thread"></div><span>Noor</span>
+    </div>
+    <p class="muted">
+      Until I can hold your hand,<br>
+      let this be a little way of holding your heart.
+    </p>
+    <button id="hug">Wrap me in a hug ♡</button>
+    <p id="hugMessage" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="forever" class="finale">
+  <div class="reveal">
+    <p class="eyebrow">My 12/12 vow</p>
+    <div class="infinity" aria-hidden="true">∞</div>
+    <h2>I don’t just want a moment.<br><em>I want a life with you.</em></h2>
+    <p class="muted">
+      The beautiful days. The ordinary days.<br>
+      The days we figure out together.<br>
+      My Noor, I want to be there.
+    </p>
+    <button id="surprise">One last thing, just for you ✨</button>
+    <p class="signature">You. Me. And all our tomorrows.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  S ♡ N · Made for Noor, loved by Swayam.<br>
+  12/12 — a promise I want to live, not just say.
+</footer>
+
+<dialog id="surpriseDialog" aria-labelledby="surpriseTitle">
+  <p class="eyebrow">A quiet moment for us</p>
+  <div class="candle" aria-hidden="true"><div class="flame"></div></div>
+  <h2 id="surpriseTitle">If you were here,<br><em>I’d tell you this.</em></h2>
+  <p>
+    You are so loved, Noor.<br>
+    Not only in grand words, but in my wish to listen,
+    to understand, and to build something lasting with you.
+  </p>
+  <p>
+    Tonight, imagine this candle between us.<br>
+    No distance to explain. No goodbye just yet.<br>
+    Just you, me, and a little more time.
+  </p>
+  <p class="signature">I love you. Always, Swayam.</p>
+  <button id="closeSurprise">Keep this moment in my heart ♥</button>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
+
+// Gentle scroll reveals, with a fallback for older browsers.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+
+// Decorative rose petals.
+if (!reducedMotion.matches) {
+  for (let i = 0; i < 16; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.animationDuration = 12 + Math.random() * 12 + 's';
+    petal.style.animationDelay = -Math.random() * 24 + 's';
+    $('petals').append(petal);
+  }
+}
+
+$('begin').addEventListener('click', () => {
+  $('letter').scrollIntoView({
+    behavior:reducedMotion.matches ? 'instant' : 'smooth'
+  });
+});
+
+// Open and fold the letter.
+let letterTimer;
+$('envelope').addEventListener('click', () => {
+  if ($('envelope').getAttribute('aria-expanded') === 'true') return;
+  $('envelope').classList.add('open');
+  $('envelope').setAttribute('aria-expanded', 'true');
+  $('envelopeHint').textContent = 'Every word, for you.';
+  clearTimeout(letterTimer);
+  letterTimer = setTimeout(() => {
+    $('letterContent').hidden = false;
+    $('letterContent').focus({preventScroll:true});
+    $('letterContent').scrollIntoView({
+      behavior:reducedMotion.matches ? 'instant' : 'smooth',
+      block:'start'
+    });
+  }, reducedMotion.matches ? 0 : 600);
+});
+
+$('foldLetter').addEventListener('click', () => {
+  clearTimeout(letterTimer);
+  $('letterContent').hidden = true;
+  $('envelope').classList.remove('open');
+  $('envelope').setAttribute('aria-expanded', 'false');
+  $('envelopeHint').textContent = 'Here whenever you want to read it again.';
+  $('envelope').focus();
+});
+
+// Twelve promises.
+const promises = [
+  'To choose you with care, not take you for granted.',
+  'To listen to what you feel, even when words are hard.',
+  'To make time for us across the distance.',
+  'To be honest with you, gently and wholeheartedly.',
+  'To celebrate your dreams as well as our own.',
+  'To love the real you, not an idea of you.',
+  'To bring patience to the days that feel heavy.',
+  'To notice the little things that make you smile.',
+  'To say sorry, learn, and do better when I fall short.',
+  'To keep finding small ways to make you feel cherished.',
+  'To work toward a future we both want.',
+  'To keep saying “I love you” through my actions, too.'
+];
+const opened = new Set();
+
+promises.forEach((promise, index) => {
+  const button = document.createElement('button');
+  button.className = 'promise';
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-label', `Reveal promise ${index + 1}`);
+
+  const heart = document.createElement('span');
+  heart.className = 'heart';
+  heart.setAttribute('aria-hidden', 'true');
+  heart.textContent = '♡';
+
+  const caption = document.createElement('span');
+  caption.className = 'caption';
+  caption.textContent = `Open heart ${String(index + 1).padStart(2, '0')}`;
+
+  button.append(heart, caption);
+  button.addEventListener('click', () => {
+    if (opened.has(index)) return;
+    opened.add(index);
+    button.classList.add('unlocked');
+    button.setAttribute('aria-expanded', 'true');
+    button.setAttribute('aria-label', `Promise ${index + 1}: ${promise}`);
+    heart.textContent = '♥';
+    caption.textContent = promise;
+    $('promiseProgress').textContent = opened.size === 12
+      ? 'Twelve open hearts. One love. All for you, Noor.'
+      : `${opened.size} of 12 hearts opened`;
+    if (opened.size === 12) celebrate();
+  });
+  $('promiseGrid').append(button);
+});
+
+// Shuffled notes: every note appears before the collection repeats.
+const notes = [
+  'My Noor, if this page could hold you, it would give you the gentlest hug.',
+  'Somewhere beneath the same sky, I am hoping your day is kind to you.',
+  'My Chubby Girl, I want the everyday things with you. Even doing nothing, together.',
+  'I wish “goodnight” could mean putting my phone down and finding you beside me.',
+  'The distance is real. So is my love. And I want to keep making room for us.',
+  'You don’t have to have the perfect words. I want to hear what’s on your heart.',
+  'One day, I hope our screens become photographs of a distance we crossed together.',
+  'If today feels heavy, take one soft breath. You are precious to me.',
+  'I love you in the big dreams and in the small wish to know how your day went.',
+  '12/12 means this to me: I want to turn “someday, us” into a life we build.',
+  'Noor, my favorite future is one we both get to choose, together.',
+  'If I could send a feeling through this screen, you would know how deeply I care.'
+];
+let noteQueue = [];
+let lastNote = '';
+
+function nextNote() {
+  if (!noteQueue.length) {
+    noteQueue = [...notes];
+    for (let i = noteQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [noteQueue[i], noteQueue[j]] = [noteQueue[j], noteQueue[i]];
+    }
+    if (noteQueue[noteQueue.length - 1] === lastNote) {
+      [noteQueue[0], noteQueue[noteQueue.length - 1]] =
+        [noteQueue[noteQueue.length - 1], noteQueue[0]];
+    }
+  }
+  lastNote = noteQueue.pop();
+  return lastNote;
+}
+
+$('pickNote').addEventListener('click', () => {
+  $('note').textContent = nextNote();
+  $('note').classList.remove('note-pop');
+  void $('note').offsetWidth;
+  $('note').classList.add('note-pop');
+});
+
+// Heart celebration, capped to avoid buildup from repeated taps.
+function celebrate() {
+  if (reducedMotion.matches) return;
+  $('celebration').replaceChildren();
+  for (let i = 0; i < 26; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'burst';
+    heart.textContent = ['♥','♡','✦'][i % 3];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '-30px';
+    heart.style.setProperty('--drift', Math.random() * 180 - 90 + 'px');
+    heart.style.animationDelay = Math.random() * .5 + 's';
+    heart.addEventListener('animationend', () => heart.remove(), {once:true});
+    $('celebration').append(heart);
+  }
+}
+
+$('hug').addEventListener('click', () => {
+  $('hugMessage').textContent =
+    'Imagine my arms around you. Relax your shoulders, take a slow breath. ' +
+    'For this little moment, just let yourself feel loved. ♡';
+  celebrate();
+});
+
+// Native dialog supports keyboard focus and Escape to close.
+$('surprise').addEventListener('click', () => {
+  $('surpriseDialog').showModal();
+});
+$('closeSurprise').addEventListener('click', () => {
+  $('surpriseDialog').close();
+  celebrate();
+});
+</script>das
+</body>
+</html>
